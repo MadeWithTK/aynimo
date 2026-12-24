@@ -1,0 +1,31 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #0b1a33; --color-wine: #7a2130; --color-gold: #c9a35b; --color-snow: #f6f4ef; --color-ink: #16202f;
+  --font-sans: Manrope, system-ui, sans-serif; --font-serif: "Cormorant Garamond", Georgia, serif;
+}
+html { scroll-behavior: smooth; }
+@media (min-width: 1024px) { html { font-size: 17.5px; } }
+body { margin: 0; background: var(--color-snow); color: var(--color-ink); font-family: var(--font-sans); -webkit-tap-highlight-color: transparent; }
+@layer base {
+  h1, h2, h3 { font-family: var(--font-serif); }
+  button, a, select { cursor: pointer; }
+}
+@layer components {
+  .wrap { max-width: 92rem; margin-inline: auto; padding-inline: 1rem; }
+  .field { width: 100%; min-width: 0; border-radius: .75rem; border: 1px solid #d8d3c8; background: #fff; color: var(--color-ink); padding: .7rem .85rem; font-size: 16px; }
+  .field:focus { outline: 2px solid var(--color-gold); outline-offset: 1px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; border-radius: 999px; padding: .75rem 1.5rem; font-weight: 700; font-size: .875rem; transition: .2s; }
+  .btn:active { transform: scale(.97); }
+  .btn-dark { background: var(--color-navy); color: #fff; } .btn-dark:hover { background: #16305c; }
+  .btn-light { background: #fff; color: var(--color-navy); }
+  .btn-line { border: 1px solid currentColor; }
+  .panel { background: #fff; border-radius: 1.25rem; padding: 1.25rem; box-shadow: 0 1px 3px rgb(11 26 51 / .08); }
+  .chip { white-space: nowrap; border-radius: 999px; border: 1px solid #d8d3c8; background: #fff; padding: .45rem 1rem; font-size: .875rem; }
+  .chip-on { background: var(--color-navy); border-color: var(--color-navy); color: #fff; }
+}
+.no-bar { scrollbar-width: none; } .no-bar::-webkit-scrollbar { display: none; }
+@keyframes fall { from { transform: translate3d(0,-10px,0); } to { transform: translate3d(var(--dx),100vh,0); } }
+@media (prefers-reduced-motion: reduce) { .snow { display: none; } }
+.marquee { animation: marquee 30s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
