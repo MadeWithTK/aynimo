@@ -32,6 +32,10 @@ export function ShopProvider({ children }) {
   const [settings, setSettings] = useSaved('ay2_settings', DEFAULTS, setFailed);
   const [promo, setPromo] = useSaved('ay2_promo', false, setFailed);
   const [toast, setToast] = useState('');
+  // выбор посетителя важнее настройки магазина
+  const [winterChoice, setWinter] = useSaved('ay2_winter', null, setFailed);
+  const winter = winterChoice ?? settings.winter !== false;
+  useEffect(() => { document.documentElement.classList.toggle('winter', winter); }, [winter]);
   const route = useRoute();
 
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
@@ -53,5 +57,5 @@ export function ShopProvider({ children }) {
   const setQty = (r, qty) => setCart(c => qty < 1 ? c.filter(x => !same(x, r.id, r.size)) : c.map(x => same(x, r.id, r.size) ? { ...x, qty } : x));
   const toggleFav = id => setFavs(f => f.includes(id) ? f.filter(x => x !== id) : [...f, id]);
 
-  return <Ctx.Provider value={{ lang, setLang, L, tx, money, products, setProducts, visible, cart, setCart, rows, subtotal, discount, add, setQty, favs, toggleFav, orders, setOrders, settings, setSettings, promo, setPromo, toast, setToast, route, saveFailed }}>{children}</Ctx.Provider>;
+  return <Ctx.Provider value={{ lang, setLang, L, tx, money, products, setProducts, visible, cart, setCart, rows, subtotal, discount, add, setQty, favs, toggleFav, orders, setOrders, settings, setSettings, promo, setPromo, toast, setToast, route, saveFailed, winter, setWinter }}>{children}</Ctx.Provider>;
 }

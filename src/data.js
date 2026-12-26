@@ -53,5 +53,6 @@ export const DEFAULTS = {
   code: 'AYNIMO2027', percent: 10, // проверьте условия акции перед запуском
   telegram: 'https://t.me/aynimo_toshkent', hours: '10:00 – 23:00', phone: '',
   stores: ['Toshkent, Qoratosh', 'Toshkent, Park in Mall', 'Samarqand, Samyak', 'Qarshi, Yangi bozor', 'Qarshi, Yashil bozor', 'Buxoro, Kitoblar olami'],
+  winter: true, // зимний режим по умолчанию
   delivery: '', // свой текст об условиях доставки и оплаты; пока пусто — покупателя отправляют в Telegram
 };
